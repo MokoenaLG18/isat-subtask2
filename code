@@ -1,0 +1,145 @@
+
+#include <iostream>
+#include <string>
+#include <bitset>
+#include <sstream>
+#include <cstdlib>
+#include <ctime>
+#include <cctype>
+using namespace std;
+
+// ✅ Function 1: Decimal to Binary
+string decimalToBinary(int decimal) {
+    if (decimal == 0) return "0";
+    string binary = "";
+    while (decimal > 0) {
+        binary = to_string(decimal % 2) + binary;
+        decimal /= 2;
+    }
+    return binary;
+}
+
+// ✅ Function 2: Binary to Decimal
+int binaryToDecimal(const string &binary) {
+    int decimal = 0;
+    for (char c : binary) {
+        decimal = decimal * 2 + (c - '0');
+    }
+    return decimal;
+}
+
+// ✅ Function 3: Decimal to Hexadecimal
+string decimalToHexadecimal(int decimal) {
+    stringstream ss;
+    ss << hex << uppercase << decimal;
+    return ss.str();
+}
+
+// ✅ Function 4: Hexadecimal to Decimal
+int hexadecimalToDecimal(const string &hexVal) {
+    int decimal;
+    stringstream ss;
+    ss << hex << hexVal;
+    ss >> decimal;
+    return decimal;
+}
+
+// 🔒 Validation Functions
+bool isValidBinary(const string &binary) {
+    for (char c : binary) {
+        if (c != '0' && c != '1') return false;
+    }
+    return true;
+}
+
+bool isValidHex(const string &hexVal) {
+    for (char c : hexVal) {
+        if (!isxdigit(c)) return false;
+    }
+    return true;
+}
+
+bool isValidInteger(const string &str) {
+    if (str.empty() || (!isdigit(str[0]) && str[0] != '-')) return false;
+    for (size_t i = 1; i < str.size(); i++) {
+        if (!isdigit(str[i])) return false;
+    }
+    return true;
+}
+
+// 🚀 Main Program with Menu
+int main() {
+    srand(time(0));
+    int choice;
+    string input;
+
+    do {
+        cout << "\n===== Number System Converter =====" << endl;
+        cout << "1. Convert Decimal to Binary" << endl;
+        cout << "2. Convert Binary to Decimal" << endl;
+        cout << "3. Convert Decimal to Hexadecimal" << endl;
+        cout << "4. Convert Hexadecimal to Decimal" << endl;
+        cout << "5. Demo (Generate random number to Binary)" << endl;
+        cout << "6. Exit" << endl;
+        cout << "Select an option: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: {
+                cout << "Enter Decimal number: ";
+                cin >> input;
+                if (isValidInteger(input)) {
+                    int decimal = stoi(input);
+                    cout << "Binary: " << decimalToBinary(decimal) << endl;
+                } else {
+                    cout << "❌ Invalid input! Enter a valid integer." << endl;
+                }
+                break;
+            }
+            case 2: {
+                cout << "Enter Binary number: ";
+                cin >> input;
+                if (isValidBinary(input)) {
+                    cout << "Decimal: " << binaryToDecimal(input) << endl;
+                } else {
+                    cout << "❌ Invalid binary input! Use only 0s and 1s." << endl;
+                }
+                break;
+            }
+            case 3: {
+                cout << "Enter Decimal number: ";
+                cin >> input;
+                if (isValidInteger(input)) {
+                    int decimal = stoi(input);
+                    cout << "Hexadecimal: " << decimalToHexadecimal(decimal) << endl;
+                } else {
+                    cout << "❌ Invalid input! Enter a valid integer." << endl;
+                }
+                break;
+            }
+            case 4: {
+                cout << "Enter Hexadecimal number: ";
+                cin >> input;
+                if (isValidHex(input)) {
+                    cout << "Decimal: " << hexadecimalToDecimal(input) << endl;
+                } else {
+                    cout << "❌ Invalid hexadecimal input! Use 0-9 and A-F only." << endl;
+                }
+                break;
+            }
+            case 5: {
+                int randomNum = rand() % 100;
+                cout << "Generated Random Number: " << randomNum << endl;
+                cout << "Binary: " << decimalToBinary(randomNum) << endl;
+                break;
+            }
+            case 6:
+                cout << "Exiting program... Goodbye!" << endl;
+                break;
+            default:
+                cout << "❌ Invalid choice! Please select a valid option." << endl;
+        }
+    } while (choice != 6);
+
+    return 0;
+}
